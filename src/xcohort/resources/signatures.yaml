@@ -1,0 +1,70 @@
+# Curated, literature-derived immune-response genes.
+# These lists are fixed a priori and are never selected using outcome labels.
+immune_signature:
+  - CD8A
+  - CD8B
+  - GZMA
+  - GZMB
+  - PRF1
+  - IFNG
+  - STAT1
+  - CXCL9
+  - CXCL10
+  - CXCL11
+  - CCL5
+  - PDCD1
+  - CD274
+  - CTLA4
+  - LAG3
+  - HAVCR2
+  - TIGIT
+  - IDO1
+  - TBX21
+  - HLA-DRA
+  - CD74
+  - CXCR6
+  - NKG7
+  - GNLY
+
+pathways:
+  ifng_response:
+    - IFNG
+    - STAT1
+    - IRF1
+    - CXCL9
+    - CXCL10
+    - CXCL11
+    - IDO1
+    - GBP1
+  cytolytic:
+    - GZMA
+    - GZMB
+    - PRF1
+    - GNLY
+    - NKG7
+  antigen_presentation:
+    - HLA-A
+    - HLA-B
+    - HLA-C
+    - HLA-DRA
+    - HLA-DRB1
+    - B2M
+    - TAP1
+    - CD74
+  checkpoint:
+    - PDCD1
+    - CD274
+    - CTLA4
+    - LAG3
+    - HAVCR2
+    - TIGIT
+    - PDCD1LG2
+  t_cell_inflamed:
+    - CD8A
+    - CD8B
+    - CCL5
+    - CXCR6
+    - TBX21
+    - CD3D
+    - CD3E
+    - IL2RG

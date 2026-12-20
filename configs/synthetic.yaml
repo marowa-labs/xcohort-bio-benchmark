@@ -1,0 +1,27 @@
+name: synthetic_multicohort
+seed: 7
+data_source: synthetic
+outdir: results/synthetic
+raw_dir: data/raw
+n_hvg: 40
+min_gene_mean: 0.0
+naive_folds: 5
+bootstrap_replicates: 400
+permutation_replicates: 200
+primary_permutation_replicates: 200
+stability_top_k: 15
+n_per_cohort: 36
+n_background: 80
+normalizations: [log2, rank, quantile]
+batch_methods: [none, zscore, combat_inductive]
+feature_sets: [hvg, immune, ssgsea]
+models: [elasticnet, random_forest, hist_gb, mlp]
+primary:
+  normalization: log2
+  batch_method: zscore
+  feature_set: immune
+  model: elasticnet
+label_rule: simulated
+notes: >
+  Synthetic multi-cohort benchmark with shared immune signal, cohort batch
+  shifts, and a cohort-specific confounder. Not patient data.

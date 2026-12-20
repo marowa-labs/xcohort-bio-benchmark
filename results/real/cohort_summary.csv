@@ -1,0 +1,5 @@
+cohort,n_samples,n_patients,n_responder,n_nonresponder,source_kind,abundance_unit
+Auslander2018,6,6,2,4,real,cpm+fpkm
+Gide2019,41,41,22,19,real,cpm+fpkm
+Hugo2016,26,26,14,12,real,cpm+fpkm
+Riaz2017,49,49,10,39,real,cpm+fpkm

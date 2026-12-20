@@ -1,0 +1,23 @@
+name: fixture_demo
+seed: 11
+data_source: fixture
+outdir: results/fixture
+raw_dir: data/raw
+n_hvg: 20
+min_gene_mean: 0.0
+naive_folds: 3
+bootstrap_replicates: 80
+permutation_replicates: 40
+primary_permutation_replicates: 40
+stability_top_k: 8
+normalizations: [log2, rank]
+batch_methods: [none, zscore]
+feature_sets: [hvg, immune]
+models: [elasticnet, random_forest]
+primary:
+  normalization: log2
+  batch_method: zscore
+  feature_set: immune
+  model: elasticnet
+label_rule: simulated
+notes: Offline deterministic fixture. Not patient data.

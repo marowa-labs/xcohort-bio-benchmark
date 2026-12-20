@@ -1,0 +1,4 @@
+cohort,n_samples,n_patients,n_responder,n_nonresponder,source_kind,abundance_unit
+FixA,12,12,6,6,fixture,synthetic_abundance
+FixB,12,12,4,8,fixture,synthetic_abundance
+FixC,12,12,7,5,fixture,synthetic_abundance

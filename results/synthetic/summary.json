@@ -1,0 +1,254 @@
+{
+  "config_name": "synthetic_multicohort",
+  "source_kind": "synthetic",
+  "source_label": "synthetic benchmark (not patient data)",
+  "n_samples": 144,
+  "n_genes": 128,
+  "cohorts": [
+    {
+      "cohort": "SynthA",
+      "n_samples": 36,
+      "n_patients": 36,
+      "n_responder": 20,
+      "n_nonresponder": 16,
+      "source_kind": "synthetic",
+      "abundance_unit": "synthetic_abundance"
+    },
+    {
+      "cohort": "SynthB",
+      "n_samples": 36,
+      "n_patients": 36,
+      "n_responder": 16,
+      "n_nonresponder": 20,
+      "source_kind": "synthetic",
+      "abundance_unit": "synthetic_abundance"
+    },
+    {
+      "cohort": "SynthC",
+      "n_samples": 36,
+      "n_patients": 36,
+      "n_responder": 19,
+      "n_nonresponder": 17,
+      "source_kind": "synthetic",
+      "abundance_unit": "synthetic_abundance"
+    },
+    {
+      "cohort": "SynthD",
+      "n_samples": 36,
+      "n_patients": 36,
+      "n_responder": 14,
+      "n_nonresponder": 22,
+      "source_kind": "synthetic",
+      "abundance_unit": "synthetic_abundance"
+    }
+  ],
+  "provenance": {
+    "generator": "xcohort.data.synthetic.make_synthetic_cohorts",
+    "seed": 7,
+    "note": "Synthetic benchmark only. Not derived from patient RNA-seq."
+  },
+  "leakage_audit": {
+    "held_out_cohort": "SynthD",
+    "loco_train_transform_unchanged": true,
+    "loco_fitted_state_unchanged": true,
+    "naive_global_fit_changed_when_test_mutated": true,
+    "seed": 7
+  },
+  "primary": {
+    "normalization": "log2",
+    "batch_method": "zscore",
+    "feature_set": "immune",
+    "model": "elasticnet"
+  },
+  "primary_results": {
+    "naive_cv": {
+      "metrics": {
+        "normalization": "log2",
+        "batch_method": "zscore",
+        "feature_set": "immune",
+        "model": "elasticnet",
+        "protocol": "naive_cv",
+        "is_primary": true,
+        "source_kind": "synthetic",
+        "auroc": 0.4915942028985507,
+        "pr_auc": 0.4803285516006724,
+        "brier": 0.2766756241148828,
+        "n": 144,
+        "prevalence": 0.4791666666666667,
+        "auroc_ci_low": 0.3973518512304805,
+        "auroc_ci_high": 0.5900340877221854,
+        "bootstrap_n": 400,
+        "permutation_p_frozen_scores": 0.5870646766169154,
+        "mean_within_cohort_auroc": 0.4895839720457561
+      },
+      "per_cohort": []
+    },
+    "loco": {
+      "metrics": {
+        "normalization": "log2",
+        "batch_method": "zscore",
+        "feature_set": "immune",
+        "model": "elasticnet",
+        "protocol": "loco",
+        "is_primary": true,
+        "source_kind": "synthetic",
+        "auroc": 0.4436714975845411,
+        "pr_auc": 0.45768122110593873,
+        "brier": 0.3441083369387765,
+        "n": 144,
+        "prevalence": 0.4791666666666667,
+        "auroc_ci_low": 0.3510781486602147,
+        "auroc_ci_high": 0.53897490002894,
+        "bootstrap_n": 400,
+        "permutation_p_frozen_scores": 0.8756218905472637,
+        "mean_within_cohort_auroc": 0.4824502872321177
+      },
+      "per_cohort": [
+        {
+          "auroc": 0.47812499999999997,
+          "pr_auc": 0.6078164499303453,
+          "brier": 0.4082510826129532,
+          "n": 36,
+          "prevalence": 0.5555555555555556,
+          "cohort": "SynthA"
+        },
+        {
+          "auroc": 0.5125,
+          "pr_auc": 0.5021752325973661,
+          "brier": 0.26056132817741307,
+          "n": 36,
+          "prevalence": 0.4444444444444444,
+          "cohort": "SynthB"
+        },
+        {
+          "auroc": 0.4489164086687306,
+          "pr_auc": 0.5106449263495103,
+          "brier": 0.28400423537915265,
+          "n": 36,
+          "prevalence": 0.5277777777777778,
+          "cohort": "SynthC"
+        },
+        {
+          "auroc": 0.4902597402597403,
+          "pr_auc": 0.4767874655689782,
+          "brier": 0.42361670158558723,
+          "n": 36,
+          "prevalence": 0.3888888888888889,
+          "cohort": "SynthD"
+        }
+      ]
+    },
+    "stability": {
+      "mean_jaccard_topk": 0.5322128851540616,
+      "mean_spearman": 0.39374905930694903
+    },
+    "selected_genes": {
+      "SynthA": [
+        "CD8A",
+        "CD8B",
+        "GZMA",
+        "GZMB",
+        "PRF1",
+        "IFNG",
+        "STAT1",
+        "CXCL9",
+        "CXCL10",
+        "CXCL11",
+        "CCL5",
+        "PDCD1",
+        "CD274",
+        "CTLA4",
+        "LAG3",
+        "HAVCR2",
+        "TIGIT",
+        "IDO1",
+        "TBX21",
+        "HLA-DRA",
+        "CD74",
+        "CXCR6",
+        "NKG7",
+        "GNLY"
+      ],
+      "SynthB": [
+        "CD8A",
+        "CD8B",
+        "GZMA",
+        "GZMB",
+        "PRF1",
+        "IFNG",
+        "STAT1",
+        "CXCL9",
+        "CXCL10",
+        "CXCL11",
+        "CCL5",
+        "PDCD1",
+        "CD274",
+        "CTLA4",
+        "LAG3",
+        "HAVCR2",
+        "TIGIT",
+        "IDO1",
+        "TBX21",
+        "HLA-DRA",
+        "CD74",
+        "CXCR6",
+        "NKG7",
+        "GNLY"
+      ],
+      "SynthC": [
+        "CD8A",
+        "CD8B",
+        "GZMA",
+        "GZMB",
+        "PRF1",
+        "IFNG",
+        "STAT1",
+        "CXCL9",
+        "CXCL10",
+        "CXCL11",
+        "CCL5",
+        "PDCD1",
+        "CD274",
+        "CTLA4",
+        "LAG3",
+        "HAVCR2",
+        "TIGIT",
+        "IDO1",
+        "TBX21",
+        "HLA-DRA",
+        "CD74",
+        "CXCR6",
+        "NKG7",
+        "GNLY"
+      ],
+      "SynthD": [
+        "CD8A",
+        "CD8B",
+        "GZMA",
+        "GZMB",
+        "PRF1",
+        "IFNG",
+        "STAT1",
+        "CXCL9",
+        "CXCL10",
+        "CXCL11",
+        "CCL5",
+        "PDCD1",
+        "CD274",
+        "CTLA4",
+        "LAG3",
+        "HAVCR2",
+        "TIGIT",
+        "IDO1",
+        "TBX21",
+        "HLA-DRA",
+        "CD74",
+        "CXCR6",
+        "NKG7",
+        "GNLY"
+      ]
+    }
+  },
+  "notes": "Synthetic multi-cohort benchmark with shared immune signal, cohort batch shifts, and a cohort-specific confounder. Not patient data.\n",
+  "label_rule": "simulated"
+}

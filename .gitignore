@@ -1,0 +1,28 @@
+# Byte-compiled / packaging
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.snakemake/
+
+# Downloaded cohort files and large intermediates
+data/raw/
+data/processed/
+*.xlsx
+!data/fixtures/**
+
+# Local app / OS
+.streamlit/
+.DS_Store
+
+# Keep committed benchmark summaries, ignore bulky score dumps if regenerated
+results/**/scores_*.csv.gz

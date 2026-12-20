@@ -1,0 +1,13 @@
+fold_a,fold_b,jaccard_topk,spearman,n_shared,top_k,normalization,batch_method,feature_set,model,source_kind,is_primary
+FixA,FixB,0.23076923076923078,0.45428802135327706,24,8,log2,none,immune,elasticnet,fixture,False
+FixA,FixC,0.23076923076923078,0.3392105632641082,24,8,log2,none,immune,elasticnet,fixture,False
+FixB,FixC,0.14285714285714285,0.393334670612997,24,8,log2,none,immune,elasticnet,fixture,False
+FixA,FixB,0.23076923076923078,0.45428802135327706,24,8,log2,zscore,immune,elasticnet,fixture,True
+FixA,FixC,0.23076923076923078,0.3392105632641082,24,8,log2,zscore,immune,elasticnet,fixture,True
+FixB,FixC,0.14285714285714285,0.393334670612997,24,8,log2,zscore,immune,elasticnet,fixture,True
+FixA,FixB,0.14285714285714285,0.4622356574047,24,8,rank,none,immune,elasticnet,fixture,False
+FixA,FixC,0.23076923076923078,0.33880023911663787,24,8,rank,none,immune,elasticnet,fixture,False
+FixB,FixC,0.23076923076923078,0.3570960156635892,24,8,rank,none,immune,elasticnet,fixture,False
+FixA,FixB,0.14285714285714285,0.4622356574047,24,8,rank,zscore,immune,elasticnet,fixture,False
+FixA,FixC,0.23076923076923078,0.33880023911663787,24,8,rank,zscore,immune,elasticnet,fixture,False
+FixB,FixC,0.23076923076923078,0.3570960156635892,24,8,rank,zscore,immune,elasticnet,fixture,False

@@ -1,0 +1,211 @@
+{
+  "config_name": "fixture_demo",
+  "source_kind": "fixture",
+  "source_label": "offline fixture (not patient data)",
+  "n_samples": 36,
+  "n_genes": 72,
+  "cohorts": [
+    {
+      "cohort": "FixA",
+      "n_samples": 12,
+      "n_patients": 12,
+      "n_responder": 6,
+      "n_nonresponder": 6,
+      "source_kind": "fixture",
+      "abundance_unit": "synthetic_abundance"
+    },
+    {
+      "cohort": "FixB",
+      "n_samples": 12,
+      "n_patients": 12,
+      "n_responder": 4,
+      "n_nonresponder": 8,
+      "source_kind": "fixture",
+      "abundance_unit": "synthetic_abundance"
+    },
+    {
+      "cohort": "FixC",
+      "n_samples": 12,
+      "n_patients": 12,
+      "n_responder": 7,
+      "n_nonresponder": 5,
+      "source_kind": "fixture",
+      "abundance_unit": "synthetic_abundance"
+    }
+  ],
+  "provenance": {
+    "generator": "xcohort.data.synthetic.make_fixture",
+    "seed": 11,
+    "note": "Deterministic offline fixture. Not patient data."
+  },
+  "leakage_audit": {
+    "held_out_cohort": "FixC",
+    "loco_train_transform_unchanged": true,
+    "loco_fitted_state_unchanged": true,
+    "naive_global_fit_changed_when_test_mutated": true,
+    "seed": 11
+  },
+  "primary": {
+    "normalization": "log2",
+    "batch_method": "zscore",
+    "feature_set": "immune",
+    "model": "elasticnet"
+  },
+  "primary_results": {
+    "naive_cv": {
+      "metrics": {
+        "normalization": "log2",
+        "batch_method": "zscore",
+        "feature_set": "immune",
+        "model": "elasticnet",
+        "protocol": "naive_cv",
+        "is_primary": true,
+        "source_kind": "fixture",
+        "auroc": 0.6470588235294117,
+        "pr_auc": 0.5847105563282033,
+        "brier": 0.24572403972392712,
+        "n": 36,
+        "prevalence": 0.4722222222222222,
+        "auroc_ci_low": 0.4206372063256121,
+        "auroc_ci_high": 0.8086687306501548,
+        "bootstrap_n": 60,
+        "permutation_p_frozen_scores": 0.12903225806451613,
+        "mean_within_cohort_auroc": 0.580191798941799
+      },
+      "per_cohort": []
+    },
+    "loco": {
+      "metrics": {
+        "normalization": "log2",
+        "batch_method": "zscore",
+        "feature_set": "immune",
+        "model": "elasticnet",
+        "protocol": "loco",
+        "is_primary": true,
+        "source_kind": "fixture",
+        "auroc": 0.588235294117647,
+        "pr_auc": 0.6020577861429625,
+        "brier": 0.2964827434552424,
+        "n": 36,
+        "prevalence": 0.4722222222222222,
+        "auroc_ci_low": 0.40743225165309793,
+        "auroc_ci_high": 0.7546363636363637,
+        "bootstrap_n": 60,
+        "permutation_p_frozen_scores": 0.1935483870967742,
+        "mean_within_cohort_auroc": 0.6413359788359788
+      },
+      "per_cohort": [
+        {
+          "auroc": 0.7222222222222222,
+          "pr_auc": 0.6680555555555555,
+          "brier": 0.33944659575777053,
+          "n": 12,
+          "prevalence": 0.5,
+          "cohort": "FixA"
+        },
+        {
+          "auroc": 0.6875,
+          "pr_auc": 0.6575757575757576,
+          "brier": 0.19766199062425485,
+          "n": 12,
+          "prevalence": 0.3333333333333333,
+          "cohort": "FixB"
+        },
+        {
+          "auroc": 0.5142857142857143,
+          "pr_auc": 0.7172077922077922,
+          "brier": 0.3523396439837016,
+          "n": 12,
+          "prevalence": 0.5833333333333334,
+          "cohort": "FixC"
+        }
+      ]
+    },
+    "stability": {
+      "mean_jaccard_topk": 0.2014652014652015,
+      "mean_spearman": 0.39561108507679404
+    },
+    "selected_genes": {
+      "FixA": [
+        "CD8A",
+        "CD8B",
+        "GZMA",
+        "GZMB",
+        "PRF1",
+        "IFNG",
+        "STAT1",
+        "CXCL9",
+        "CXCL10",
+        "CXCL11",
+        "CCL5",
+        "PDCD1",
+        "CD274",
+        "CTLA4",
+        "LAG3",
+        "HAVCR2",
+        "TIGIT",
+        "IDO1",
+        "TBX21",
+        "HLA-DRA",
+        "CD74",
+        "CXCR6",
+        "NKG7",
+        "GNLY"
+      ],
+      "FixB": [
+        "CD8A",
+        "CD8B",
+        "GZMA",
+        "GZMB",
+        "PRF1",
+        "IFNG",
+        "STAT1",
+        "CXCL9",
+        "CXCL10",
+        "CXCL11",
+        "CCL5",
+        "PDCD1",
+        "CD274",
+        "CTLA4",
+        "LAG3",
+        "HAVCR2",
+        "TIGIT",
+        "IDO1",
+        "TBX21",
+        "HLA-DRA",
+        "CD74",
+        "CXCR6",
+        "NKG7",
+        "GNLY"
+      ],
+      "FixC": [
+        "CD8A",
+        "CD8B",
+        "GZMA",
+        "GZMB",
+        "PRF1",
+        "IFNG",
+        "STAT1",
+        "CXCL9",
+        "CXCL10",
+        "CXCL11",
+        "CCL5",
+        "PDCD1",
+        "CD274",
+        "CTLA4",
+        "LAG3",
+        "HAVCR2",
+        "TIGIT",
+        "IDO1",
+        "TBX21",
+        "HLA-DRA",
+        "CD74",
+        "CXCR6",
+        "NKG7",
+        "GNLY"
+      ]
+    }
+  },
+  "notes": "One-command offline demo on the deterministic fixture. Not patient data.",
+  "label_rule": "simulated"
+}

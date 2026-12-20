@@ -1,0 +1,5 @@
+cohort,n_samples,n_patients,n_responder,n_nonresponder,source_kind,abundance_unit
+SynthA,36,36,20,16,synthetic,synthetic_abundance
+SynthB,36,36,16,20,synthetic,synthetic_abundance
+SynthC,36,36,19,17,synthetic,synthetic_abundance
+SynthD,36,36,14,22,synthetic,synthetic_abundance

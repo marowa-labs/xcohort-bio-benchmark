@@ -1,0 +1,28 @@
+name: real_public_cohorts
+seed: 20261220
+data_source: real
+outdir: results/real
+raw_dir: data/raw
+cohorts: [Hugo2016, Riaz2017, Gide2019, Auslander2018]
+n_hvg: 300
+min_gene_mean: 0.05
+naive_folds: 5
+bootstrap_replicates: 1000
+permutation_replicates: 500
+primary_permutation_replicates: 500
+stability_top_k: 20
+normalizations: [log2, rank, quantile]
+batch_methods: [none, zscore, combat_inductive]
+feature_sets: [hvg, immune, ssgsea]
+models: [elasticnet, random_forest, hist_gb, mlp]
+primary:
+  normalization: log2
+  batch_method: zscore
+  feature_set: immune
+  model: elasticnet
+label_rule: study_native
+notes: >
+  Real public melanoma cohorts. Hugo GSE78220, Riaz GSE91061, Gide PRJEB23709
+  anti-PD-1 monotherapy pre-treatment RNA-seq, and Auslander GSE115821
+  pre-treatment samples whose regimen includes anti-PD-1. Labels follow each
+  study deposit, documented in the technical report.

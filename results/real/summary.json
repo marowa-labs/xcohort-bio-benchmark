@@ -1,0 +1,282 @@
+{
+  "config_name": "real_public_cohorts",
+  "source_kind": "real",
+  "source_label": "real public cohorts",
+  "n_samples": 122,
+  "n_genes": 83572,
+  "cohorts": [
+    {
+      "cohort": "Auslander2018",
+      "n_samples": 6,
+      "n_patients": 6,
+      "n_responder": 2,
+      "n_nonresponder": 4,
+      "source_kind": "real",
+      "abundance_unit": "cpm+fpkm"
+    },
+    {
+      "cohort": "Gide2019",
+      "n_samples": 41,
+      "n_patients": 41,
+      "n_responder": 22,
+      "n_nonresponder": 19,
+      "source_kind": "real",
+      "abundance_unit": "cpm+fpkm"
+    },
+    {
+      "cohort": "Hugo2016",
+      "n_samples": 26,
+      "n_patients": 26,
+      "n_responder": 14,
+      "n_nonresponder": 12,
+      "source_kind": "real",
+      "abundance_unit": "cpm+fpkm"
+    },
+    {
+      "cohort": "Riaz2017",
+      "n_samples": 49,
+      "n_patients": 49,
+      "n_responder": 10,
+      "n_nonresponder": 39,
+      "source_kind": "real",
+      "abundance_unit": "cpm+fpkm"
+    }
+  ],
+  "provenance": {
+    "cohorts": [
+      {
+        "cohort": "Hugo2016",
+        "accession": "GSE78220",
+        "citation": "Hugo et al., Cell 2016"
+      },
+      {
+        "cohort": "Riaz2017",
+        "accession": "GSE91061",
+        "citation": "Riaz et al., Cell 2017"
+      },
+      {
+        "cohort": "Gide2019",
+        "accession": "PRJEB23709",
+        "citation": "Gide et al., Cancer Cell 2019",
+        "subset": "anti-PD-1 monotherapy, pre-treatment RNA-seq"
+      },
+      {
+        "cohort": "Auslander2018",
+        "accession": "GSE115821",
+        "citation": "Auslander et al., Nature Medicine 2018",
+        "subset": "pre-treatment samples whose regimen includes anti-PD-1"
+      }
+    ],
+    "n_genes_union": 83572,
+    "n_genes_observed_in_every_cohort": 15957,
+    "abundance_units": [
+      "cpm",
+      "fpkm"
+    ],
+    "note": "Cohorts start from different public abundance units. Count matrices are converted to CPM within each sample before combination. FPKM matrices are used as deposited. Downstream rank and training-fitted transforms are evaluated because these units are not identical."
+  },
+  "leakage_audit": {
+    "held_out_cohort": "Riaz2017",
+    "loco_train_transform_unchanged": true,
+    "loco_fitted_state_unchanged": true,
+    "naive_global_fit_changed_when_test_mutated": true,
+    "seed": 20261220
+  },
+  "primary": {
+    "normalization": "log2",
+    "batch_method": "zscore",
+    "feature_set": "immune",
+    "model": "elasticnet"
+  },
+  "primary_results": {
+    "naive_cv": {
+      "metrics": {
+        "normalization": "log2",
+        "batch_method": "zscore",
+        "feature_set": "immune",
+        "model": "elasticnet",
+        "protocol": "naive_cv",
+        "is_primary": true,
+        "source_kind": "real",
+        "auroc": 0.7167792792792793,
+        "pr_auc": 0.575922158489661,
+        "brier": 0.21711614118684516,
+        "n": 122,
+        "prevalence": 0.39344262295081966,
+        "auroc_ci_low": 0.6184582956940681,
+        "auroc_ci_high": 0.8043461459049287,
+        "bootstrap_n": 1000,
+        "permutation_p_frozen_scores": 0.001996007984031936,
+        "mean_within_cohort_auroc": 0.6290734484813432
+      },
+      "per_cohort": []
+    },
+    "loco": {
+      "metrics": {
+        "normalization": "log2",
+        "batch_method": "zscore",
+        "feature_set": "immune",
+        "model": "elasticnet",
+        "protocol": "loco",
+        "is_primary": true,
+        "source_kind": "real",
+        "auroc": 0.43975225225225223,
+        "pr_auc": 0.37345953891367184,
+        "brier": 0.2910394535236072,
+        "n": 122,
+        "prevalence": 0.39344262295081966,
+        "auroc_ci_low": 0.3370603836925295,
+        "auroc_ci_high": 0.5484047202797202,
+        "bootstrap_n": 1000,
+        "permutation_p_frozen_scores": 0.8802395209580839,
+        "mean_within_cohort_auroc": 0.5770306447938027
+      },
+      "per_cohort": [
+        {
+          "auroc": 0.625,
+          "pr_auc": 0.7,
+          "brier": 0.19420148878289115,
+          "n": 6,
+          "prevalence": 0.3333333333333333,
+          "cohort": "Auslander2018"
+        },
+        {
+          "auroc": 0.7057416267942584,
+          "pr_auc": 0.7332527689747281,
+          "brier": 0.32772546552798537,
+          "n": 41,
+          "prevalence": 0.5365853658536586,
+          "cohort": "Gide2019"
+        },
+        {
+          "auroc": 0.4107142857142857,
+          "pr_auc": 0.5383624661986006,
+          "brier": 0.37533951814902683,
+          "n": 26,
+          "prevalence": 0.5384615384615384,
+          "cohort": "Hugo2016"
+        },
+        {
+          "auroc": 0.5666666666666667,
+          "pr_auc": 0.31614417914167603,
+          "brier": 0.2274700579318497,
+          "n": 49,
+          "prevalence": 0.20408163265306123,
+          "cohort": "Riaz2017"
+        }
+      ]
+    },
+    "stability": {
+      "mean_jaccard_topk": 0.7665788317962231,
+      "mean_spearman": 0.5612446910422998
+    },
+    "selected_genes": {
+      "Auslander2018": [
+        "CD8A",
+        "CD8B",
+        "GZMA",
+        "GZMB",
+        "PRF1",
+        "IFNG",
+        "STAT1",
+        "CXCL9",
+        "CXCL10",
+        "CXCL11",
+        "CCL5",
+        "PDCD1",
+        "CD274",
+        "CTLA4",
+        "LAG3",
+        "HAVCR2",
+        "TIGIT",
+        "IDO1",
+        "TBX21",
+        "HLA-DRA",
+        "CD74",
+        "CXCR6",
+        "NKG7",
+        "GNLY"
+      ],
+      "Gide2019": [
+        "CD8A",
+        "CD8B",
+        "GZMA",
+        "GZMB",
+        "PRF1",
+        "IFNG",
+        "STAT1",
+        "CXCL9",
+        "CXCL10",
+        "CXCL11",
+        "CCL5",
+        "PDCD1",
+        "CD274",
+        "CTLA4",
+        "LAG3",
+        "HAVCR2",
+        "TIGIT",
+        "IDO1",
+        "TBX21",
+        "HLA-DRA",
+        "CD74",
+        "CXCR6",
+        "NKG7",
+        "GNLY"
+      ],
+      "Hugo2016": [
+        "CD8A",
+        "CD8B",
+        "GZMA",
+        "GZMB",
+        "PRF1",
+        "IFNG",
+        "STAT1",
+        "CXCL9",
+        "CXCL10",
+        "CXCL11",
+        "CCL5",
+        "PDCD1",
+        "CD274",
+        "CTLA4",
+        "LAG3",
+        "HAVCR2",
+        "TIGIT",
+        "IDO1",
+        "TBX21",
+        "HLA-DRA",
+        "CD74",
+        "CXCR6",
+        "NKG7",
+        "GNLY"
+      ],
+      "Riaz2017": [
+        "CD8A",
+        "CD8B",
+        "GZMA",
+        "GZMB",
+        "PRF1",
+        "IFNG",
+        "STAT1",
+        "CXCL9",
+        "CXCL10",
+        "CXCL11",
+        "CCL5",
+        "PDCD1",
+        "CD274",
+        "CTLA4",
+        "LAG3",
+        "HAVCR2",
+        "TIGIT",
+        "IDO1",
+        "TBX21",
+        "HLA-DRA",
+        "CD74",
+        "CXCR6",
+        "NKG7",
+        "GNLY"
+      ]
+    }
+  },
+  "notes": "Real public melanoma cohorts. Hugo GSE78220, Riaz GSE91061, Gide PRJEB23709 anti-PD-1 monotherapy pre-treatment RNA-seq, and Auslander GSE115821 pre-treatment samples whose regimen includes anti-PD-1. Labels follow each study deposit, documented in the technical report.\n",
+  "label_rule": "study_native"
+}

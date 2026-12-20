@@ -1,0 +1,123 @@
+sample_id,patient_id,cohort,label,response_raw,biopsy,therapy,pfs_days
+Hugo::Pt1,Hugo::Pt1,Hugo2016,0,Progressive Disease,pre,anti-PD-1,
+Hugo::Pt10,Hugo::Pt10,Hugo2016,0,Progressive Disease,pre,anti-PD-1,
+Hugo::Pt12,Hugo::Pt12,Hugo2016,0,Progressive Disease,pre,anti-PD-1,
+Hugo::Pt13,Hugo::Pt13,Hugo2016,1,Complete Response,pre,anti-PD-1,
+Hugo::Pt14,Hugo::Pt14,Hugo2016,0,Progressive Disease,pre,anti-PD-1,
+Hugo::Pt15,Hugo::Pt15,Hugo2016,1,Partial Response,pre,anti-PD-1,
+Hugo::Pt19,Hugo::Pt19,Hugo2016,1,Partial Response,pre,anti-PD-1,
+Hugo::Pt2,Hugo::Pt2,Hugo2016,1,Partial Response,pre,anti-PD-1,
+Hugo::Pt20,Hugo::Pt20,Hugo2016,0,Progressive Disease,pre,anti-PD-1,
+Hugo::Pt22,Hugo::Pt22,Hugo2016,0,Progressive Disease,pre,anti-PD-1,
+Hugo::Pt23,Hugo::Pt23,Hugo2016,0,Progressive Disease,pre,anti-PD-1,
+Hugo::Pt25,Hugo::Pt25,Hugo2016,0,Progressive Disease,pre,anti-PD-1,
+Hugo::Pt27,Hugo::Pt27,Hugo2016,1,Complete Response,pre,anti-PD-1,
+Hugo::Pt28,Hugo::Pt28,Hugo2016,1,Partial Response,pre,anti-PD-1,
+Hugo::Pt29,Hugo::Pt29,Hugo2016,0,Progressive Disease,pre,anti-PD-1,
+Hugo::Pt31,Hugo::Pt31,Hugo2016,0,Progressive Disease,pre,anti-PD-1,
+Hugo::Pt32,Hugo::Pt32,Hugo2016,0,Progressive Disease,pre,anti-PD-1,
+Hugo::Pt35,Hugo::Pt35,Hugo2016,1,Partial Response,pre,anti-PD-1,
+Hugo::Pt37,Hugo::Pt37,Hugo2016,1,Partial Response,pre,anti-PD-1,
+Hugo::Pt38,Hugo::Pt38,Hugo2016,1,Partial Response,pre,anti-PD-1,
+Hugo::Pt4,Hugo::Pt4,Hugo2016,1,Partial Response,pre,anti-PD-1,
+Hugo::Pt5,Hugo::Pt5,Hugo2016,1,Partial Response,pre,anti-PD-1,
+Hugo::Pt6,Hugo::Pt6,Hugo2016,1,Partial Response,pre,anti-PD-1,
+Hugo::Pt7,Hugo::Pt7,Hugo2016,0,Progressive Disease,pre,anti-PD-1,
+Hugo::Pt8,Hugo::Pt8,Hugo2016,1,Complete Response,pre,anti-PD-1,
+Hugo::Pt9,Hugo::Pt9,Hugo2016,1,Complete Response,pre,anti-PD-1,
+Riaz::Pt1_Pre_AD101148-6,Riaz::Pt1,Riaz2017,0,PD,pre,nivolumab,
+Riaz::Pt2_Pre_AD101150-6,Riaz::Pt2,Riaz2017,0,SD,pre,nivolumab,
+Riaz::Pt39_Pre_AD485899-5,Riaz::Pt39,Riaz2017,0,PD,pre,nivolumab,
+Riaz::Pt59_Pre_AD823915-5,Riaz::Pt59,Riaz2017,0,SD,pre,nivolumab,
+Riaz::Pt82_Pre_AD823914-8,Riaz::Pt82,Riaz2017,0,SD,pre,nivolumab,
+Riaz::Pt49_Pre_AD667851-6,Riaz::Pt49,Riaz2017,1,PRCR,pre,nivolumab,
+Riaz::Pt66_Pre_AD667850-6,Riaz::Pt66,Riaz2017,0,PD,pre,nivolumab,
+Riaz::Pt85_Pre_AD486329-5,Riaz::Pt85,Riaz2017,0,PD,pre,nivolumab,
+Riaz::Pt89_Pre_AE070951-5,Riaz::Pt89,Riaz2017,0,SD,pre,nivolumab,
+Riaz::Pt101_Pre_AD486328-5,Riaz::Pt101,Riaz2017,1,PRCR,pre,nivolumab,
+Riaz::Pt47_Pre_AD506073-6,Riaz::Pt47,Riaz2017,0,PD,pre,nivolumab,
+Riaz::Pt52_Pre_AD506075-6,Riaz::Pt52,Riaz2017,0,PD,pre,nivolumab,
+Riaz::Pt67_Pre_AD506074-6,Riaz::Pt67,Riaz2017,0,SD,pre,nivolumab,
+Riaz::Pt94_Pre_AD732850-6,Riaz::Pt94,Riaz2017,1,PRCR,pre,nivolumab,
+Riaz::Pt77_Pre_AD733591-7,Riaz::Pt77,Riaz2017,0,SD,pre,nivolumab,
+Riaz::Pt79_Pre_AD733587-5,Riaz::Pt79,Riaz2017,0,SD,pre,nivolumab,
+Riaz::Pt84_Pre_AD486532-5,Riaz::Pt84,Riaz2017,0,PD,pre,nivolumab,
+Riaz::Pt98_Pre_AD733586-8,Riaz::Pt98,Riaz2017,0,SD,pre,nivolumab,
+Riaz::Pt62_Pre_AD608303-5,Riaz::Pt62,Riaz2017,0,PD,pre,nivolumab,
+Riaz::Pt65_Pre_AD793919-6,Riaz::Pt65,Riaz2017,0,SD,pre,nivolumab,
+Riaz::Pt72_Pre_AD793922-5,Riaz::Pt72,Riaz2017,1,PRCR,pre,nivolumab,
+Riaz::Pt78_Pre_AD467018-5,Riaz::Pt78,Riaz2017,0,PD,pre,nivolumab,
+Riaz::Pt90_Pre_AD467873-6,Riaz::Pt90,Riaz2017,0,PD,pre,nivolumab,
+Riaz::Pt92_Pre_AE134060-5,Riaz::Pt92,Riaz2017,0,SD,pre,nivolumab,
+Riaz::Pt103_Pre_AE134058-2,Riaz::Pt103,Riaz2017,0,PD,pre,nivolumab,
+Riaz::Pt3_Pre_E9024733-3,Riaz::Pt3,Riaz2017,1,PRCR,pre,nivolumab,
+Riaz::Pt4_Pre_E9021023-6,Riaz::Pt4,Riaz2017,0,SD,pre,nivolumab,
+Riaz::Pt5_Pre_E9021022-6,Riaz::Pt5,Riaz2017,0,PD,pre,nivolumab,
+Riaz::Pt9_Pre_E9021024-6,Riaz::Pt9,Riaz2017,0,PD,pre,nivolumab,
+Riaz::Pt10_Pre_E9047565-6,Riaz::Pt10,Riaz2017,0,SD,pre,nivolumab,
+Riaz::Pt17_Pre_E9047563-6,Riaz::Pt17,Riaz2017,0,PD,pre,nivolumab,
+Riaz::Pt18_Pre_E9024732-6,Riaz::Pt18,Riaz2017,1,PRCR,pre,nivolumab,
+Riaz::Pt38_Pre_E9200719-6,Riaz::Pt38,Riaz2017,0,SD,pre,nivolumab,
+Riaz::Pt48_Pre_E9047561-7,Riaz::Pt48,Riaz2017,1,PRCR,pre,nivolumab,
+Riaz::Pt36_Pre_AD467095-6,Riaz::Pt36,Riaz2017,0,SD,pre,nivolumab,
+Riaz::Pt37_Pre_AD502452-5,Riaz::Pt37,Riaz2017,0,SD,pre,nivolumab,
+Riaz::Pt46_Pre_AD467096-6,Riaz::Pt46,Riaz2017,0,PD,pre,nivolumab,
+Riaz::Pt24_Pre_AD436687-5,Riaz::Pt24,Riaz2017,0,PD,pre,nivolumab,
+Riaz::Pt27_Pre_AD453873-5,Riaz::Pt27,Riaz2017,0,PD,pre,nivolumab,
+Riaz::Pt29_Pre_AD497504-5,Riaz::Pt29,Riaz2017,0,PD,pre,nivolumab,
+Riaz::Pt30_Pre_AD497503-5,Riaz::Pt30,Riaz2017,1,PRCR,pre,nivolumab,
+Riaz::Pt31_Pre_AD453872-5,Riaz::Pt31,Riaz2017,0,PD,pre,nivolumab,
+Riaz::Pt8_Pre_AD153354-6,Riaz::Pt8,Riaz2017,0,PD,pre,nivolumab,
+Riaz::Pt11_Pre_AD153352-6,Riaz::Pt11,Riaz2017,0,PD,pre,nivolumab,
+Riaz::Pt26_Pre_AD467789-6,Riaz::Pt26,Riaz2017,0,SD,pre,nivolumab,
+Riaz::Pt28_Pre_AD297619-6,Riaz::Pt28,Riaz2017,0,PD,pre,nivolumab,
+Riaz::Pt44_Pre_AD467790-6,Riaz::Pt44,Riaz2017,1,PRCR,pre,nivolumab,
+Riaz::Pt106_Pre_AD502250-5,Riaz::Pt106,Riaz2017,0,PD,pre,nivolumab,
+Riaz::Pt34_Pre_AD466985-6,Riaz::Pt34,Riaz2017,1,PRCR,pre,nivolumab,
+Gide::PD1_44_PRE,Gide::PD1_44,Gide2019,1,PR,pre,anti-PD-1,1075.0
+Gide::PD1_15_PRE,Gide::PD1_15,Gide2019,0,PD,pre,anti-PD-1,84.0
+Gide::PD1_35_PRE,Gide::PD1_35,Gide2019,1,PR,pre,anti-PD-1,586.0
+Gide::PD1_52_PRE,Gide::PD1_52,Gide2019,1,PR,pre,anti-PD-1,1553.0
+Gide::PD1_48_PRE,Gide::PD1_48,Gide2019,1,PR,pre,anti-PD-1,1189.0
+Gide::PD1_38_PRE,Gide::PD1_38,Gide2019,1,PR,pre,anti-PD-1,755.0
+Gide::PD1_21_PRE,Gide::PD1_21,Gide2019,0,SD,pre,anti-PD-1,166.0
+Gide::PD1_42_PRE,Gide::PD1_42,Gide2019,1,CR,pre,anti-PD-1,891.0
+Gide::PD1_6_PRE,Gide::PD1_6,Gide2019,0,PD,pre,anti-PD-1,42.0
+Gide::PD1_53_PRE,Gide::PD1_53,Gide2019,1,CR,pre,anti-PD-1,1589.0
+Gide::PD1_16_PRE,Gide::PD1_16,Gide2019,0,PD,pre,anti-PD-1,84.0
+Gide::PD1_19_PRE,Gide::PD1_19,Gide2019,0,SD,pre,anti-PD-1,125.0
+Gide::PD1_49_PRE,Gide::PD1_49,Gide2019,1,CR,pre,anti-PD-1,1328.0
+Gide::PD1_14_PRE,Gide::PD1_14,Gide2019,0,PD,pre,anti-PD-1,83.0
+Gide::PD1_2_PRE,Gide::PD1_2,Gide2019,0,PD,pre,anti-PD-1,13.0
+Gide::PD1_9_PRE,Gide::PD1_9,Gide2019,0,PD,pre,anti-PD-1,71.0
+Gide::PD1_7_PRE,Gide::PD1_7,Gide2019,0,PD,pre,anti-PD-1,47.0
+Gide::PD1_47_PRE,Gide::PD1_47,Gide2019,1,PR,pre,anti-PD-1,1174.0
+Gide::PD1_46_PRE,Gide::PD1_46,Gide2019,1,PR,pre,anti-PD-1,1098.0
+Gide::PD1_40_PRE,Gide::PD1_40,Gide2019,1,PR,pre,anti-PD-1,845.0
+Gide::PD1_34_PRE,Gide::PD1_34,Gide2019,1,PR,pre,anti-PD-1,544.0
+Gide::PD1_45_PRE,Gide::PD1_45,Gide2019,1,PR,pre,anti-PD-1,1085.0
+Gide::PD1_27_PRE,Gide::PD1_27,Gide2019,1,PR,pre,anti-PD-1,314.0
+Gide::PD1_50_PRE,Gide::PD1_50,Gide2019,1,CR,pre,anti-PD-1,1342.0
+Gide::PD1_36_PRE,Gide::PD1_36,Gide2019,1,PR,pre,anti-PD-1,590.0
+Gide::PD1_5_PRE,Gide::PD1_5,Gide2019,0,PD,pre,anti-PD-1,39.0
+Gide::PD1_13_PRE,Gide::PD1_13,Gide2019,0,PD,pre,anti-PD-1,82.0
+Gide::PD1_11_PRE,Gide::PD1_11,Gide2019,0,PD,pre,anti-PD-1,78.0
+Gide::PD1_25_PRE,Gide::PD1_25,Gide2019,1,PR,pre,anti-PD-1,271.0
+Gide::PD1_23_PRE,Gide::PD1_23,Gide2019,1,SD,pre,anti-PD-1,191.0
+Gide::PD1_41_PRE,Gide::PD1_41,Gide2019,1,PR,pre,anti-PD-1,870.0
+Gide::PD1_18_PRE,Gide::PD1_18,Gide2019,0,PD,pre,anti-PD-1,100.0
+Gide::PD1_17_PRE,Gide::PD1_17,Gide2019,0,PD,pre,anti-PD-1,96.0
+Gide::PD1_30_PRE,Gide::PD1_30,Gide2019,1,SD,pre,anti-PD-1,358.0
+Gide::PD1_10_PRE,Gide::PD1_10,Gide2019,0,PD,pre,anti-PD-1,76.0
+Gide::PD1_4_PRE,Gide::PD1_4,Gide2019,0,PD,pre,anti-PD-1,23.0
+Gide::PD1_8_PRE,Gide::PD1_8,Gide2019,0,PD,pre,anti-PD-1,58.0
+Gide::PD1_29_PRE,Gide::PD1_29,Gide2019,1,SD,pre,anti-PD-1,335.0
+Gide::PD1_12_PRE,Gide::PD1_12,Gide2019,0,SD,pre,anti-PD-1,80.0
+Gide::PD1_54_PRE,Gide::PD1_54,Gide2019,1,PR,pre,anti-PD-1,1603.0
+Gide::PD1_3_PRE,Gide::PD1_3,Gide2019,0,PD,pre,anti-PD-1,23.0
+Auslander::MGH Patient 148,Auslander::MGH Patient 148,Auslander2018,1,R,pre,anti-PD-1,
+Auslander::MGH Patient 208,Auslander::MGH Patient 208,Auslander2018,0,NR,pre,anti-PD-1,
+Auslander::MGH Patient 39,Auslander::MGH Patient 39,Auslander2018,0,NR,pre,anti-PD-1,
+Auslander::MGH Patient 42,Auslander::MGH Patient 42,Auslander2018,0,NR,pre,anti-PD-1,
+Auslander::MGH Patient 422,Auslander::MGH Patient 422,Auslander2018,1,R,pre,anti-PD-1+anti-CTLA-4,
+Auslander::MGH Patient 62,Auslander::MGH Patient 62,Auslander2018,0,NR,pre,anti-PD-1+anti-CTLA-4,
