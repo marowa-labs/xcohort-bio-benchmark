@@ -40,7 +40,8 @@ def build_parser() -> argparse.ArgumentParser:
     report.add_argument("--output", default="reports/generated_report.md")
     report.add_argument("--companion", action="append", default=[])
 
-    sub.add_parser("audit", help="Print the leakage audit for the fixture dataset.")
+    audit = sub.add_parser("audit", help="Print the leakage audit for the fixture or a configured dataset.")
+    audit.add_argument("--config", default=None, help="Optional YAML config. Defaults to the offline fixture.")
     return parser
 
 
@@ -73,10 +74,18 @@ def main(argv: list[str] | None = None) -> int:
         print(path)
         return 0
     if args.command == "audit":
-        from xcohort.data.synthetic import make_fixture
+        from xcohort.pipeline import load_dataset
         from xcohort.validation.harness import leakage_audit
 
-        print(json.dumps(leakage_audit(make_fixture()), indent=2))
+        if args.config:
+            dataset = load_dataset(load_config(args.config))
+            seed = load_config(args.config).seed
+        else:
+            from xcohort.data.synthetic import make_fixture
+
+            dataset = make_fixture()
+            seed = 0
+        print(json.dumps(leakage_audit(dataset, seed=seed), indent=2))
         return 0
     parser.error(f"unknown command {args.command}")
     return 2

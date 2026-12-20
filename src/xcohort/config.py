@@ -41,6 +41,8 @@ class BenchmarkConfig:
             return "synthetic"
         if self.data_source == "fixture":
             return "fixture"
+        if self.data_source in {"custom", "custom_csv"}:
+            return "custom"
         raise ValueError(f"Unknown data_source: {self.data_source}")
 
 

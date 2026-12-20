@@ -21,6 +21,7 @@ CANDIDATES = [
     ROOT / "results" / "synthetic",
     ROOT / "results" / "demo",
     ROOT / "results" / "fixture",
+    ROOT / "results" / "custom",
 ]
 
 
@@ -39,7 +40,9 @@ def main() -> None:
     choice = st.selectbox("Results directory", runs, format_func=lambda p: p.name)
     summary = json.loads((choice / "summary.json").read_text())
     st.subheader(summary["source_label"])
-    if summary["source_kind"] != "real":
+    if summary["source_kind"] == "custom":
+        st.info("This run used user-provided local CSV files.")
+    elif summary["source_kind"] != "real":
         st.info("This run is simulated or a fixture. It is not a patient-cohort result.")
     st.write(
         {

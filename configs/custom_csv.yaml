@@ -1,0 +1,27 @@
+name: custom_csv_example
+seed: 11
+data_source: custom_csv
+outdir: results/custom
+expression_csv: data/examples/custom_expression.csv
+metadata_csv: data/examples/custom_metadata.csv
+abundance_unit: TPM
+n_hvg: 8
+min_gene_mean: 0.0
+naive_folds: 3
+bootstrap_replicates: 40
+permutation_replicates: 20
+primary_permutation_replicates: 20
+stability_top_k: 5
+normalizations: [log2]
+batch_methods: [zscore]
+feature_sets: [immune]
+models: [elasticnet]
+primary:
+  normalization: log2
+  batch_method: zscore
+  feature_set: immune
+  model: elasticnet
+label_rule: user_supplied
+notes: >
+  Example run on the small local CSV files in data/examples/.
+  Those files are synthetic illustrations of the CSV schema. They are not patient data.

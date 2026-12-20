@@ -29,7 +29,13 @@ def write_report(results_dir: Path, report_path: Path, extra_results: list[Path]
     lines.append(f"Run: `{summary['config_name']}`  ")
     lines.append(f"Source kind: **{summary['source_kind']}** — {summary['source_label']}")
     lines.append("")
-    if summary["source_kind"] != "real":
+    if summary["source_kind"] == "custom":
+        lines.append(
+            "> This report describes user-provided local CSV files. "
+            "It is not the verified public-cohort benchmark."
+        )
+        lines.append("")
+    elif summary["source_kind"] != "real":
         lines.append(
             "> This report describes a simulated or fixture run. "
             "The numbers are not estimates of performance on patient cohorts."

@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 
 from xcohort.config import BenchmarkConfig
+from xcohort.data.custom import load_custom_csv
 from xcohort.data.fetch import load_real_cohorts
 from xcohort.data.schema import CohortDataset
 from xcohort.data.synthetic import make_fixture, make_synthetic_cohorts
@@ -39,6 +40,22 @@ def load_dataset(config: BenchmarkConfig) -> CohortDataset:
         )
     if config.data_source in {"real", "geo"}:
         return load_real_cohorts(config.raw_dir, config.cohorts or None)
+    if config.data_source in {"custom", "custom_csv"}:
+        extra = config.extra
+        if "expression_csv" not in extra or "metadata_csv" not in extra:
+            raise ValueError("custom_csv configs need expression_csv and metadata_csv")
+        dataset = load_custom_csv(
+            extra["expression_csv"],
+            extra["metadata_csv"],
+            abundance_unit=str(extra.get("abundance_unit", "unspecified")),
+        )
+        if config.cohorts:
+            keep = dataset.obs.index[dataset.obs["cohort"].isin(config.cohorts)]
+            missing = sorted(set(config.cohorts) - set(dataset.obs["cohort"]))
+            if missing:
+                raise ValueError(f"config cohorts not found in metadata: {missing}")
+            dataset = dataset.subset_samples(keep)
+        return dataset
     raise ValueError(f"unknown data_source: {config.data_source}")
 
 
@@ -162,6 +179,7 @@ def run_benchmark(config: BenchmarkConfig) -> dict:
         "real": "real public cohorts",
         "synthetic": "synthetic benchmark (not patient data)",
         "fixture": "offline fixture (not patient data)",
+        "custom": "user-provided local CSV files",
     }[dataset.source_kind]
     plot_protocol_gap(metrics, figdir / "naive_vs_loco_auroc.png", f"Primary model: {source_label}")
     plot_ablation_heatmap(metrics, figdir / "ablation_loco_auroc.png", f"LOCO AUROC ablation: {source_label}")

@@ -16,7 +16,7 @@ class CohortDataset:
 
     ``expression`` rows are samples and columns are HGNC gene symbols.
     ``label`` is 1 for responder and 0 for non-responder.
-    ``source_kind`` is one of ``real``, ``synthetic``, or ``fixture``.
+    ``source_kind`` is one of ``real``, ``synthetic``, ``fixture``, or ``custom``.
     """
 
     expression: pd.DataFrame
@@ -36,7 +36,7 @@ class CohortDataset:
         labels = set(self.obs["label"].unique())
         if not labels.issubset({0, 1}):
             raise ValueError(f"labels must be binary 0/1, got {labels}")
-        if self.source_kind not in {"real", "synthetic", "fixture"}:
+        if self.source_kind not in {"real", "synthetic", "fixture", "custom"}:
             raise ValueError(f"invalid source_kind: {self.source_kind}")
 
     @property
