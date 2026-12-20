@@ -52,7 +52,7 @@ Pooled AUROC mixes patients from cohorts whose score distributions differ. Mean 
 | naive_cv | 0.717 | 0.629 |
 | loco | 0.440 | 0.577 |
 
-Across the ablation grid, median pooled LOCO AUROC is 0.444 and median mean-within-cohort LOCO AUROC is 0.576.
+Across the ablation grid, median pooled LOCO AUROC is 0.441 and median mean-within-cohort LOCO AUROC is 0.574.
 
 ## Ablation
 
@@ -61,15 +61,15 @@ Highest LOCO AUROC settings:
 | normalization | batch_method | feature_set | model | auroc | pr_auc | brier |
 | --- | --- | --- | --- | --- | --- | --- |
 | quantile | none | hvg | hist_gb | 0.709 | 0.583 | 0.228 |
-| quantile | zscore | ssgsea | mlp | 0.691 | 0.578 | 0.219 |
 | quantile | none | hvg | random_forest | 0.652 | 0.573 | 0.227 |
 | quantile | combat_inductive | hvg | hist_gb | 0.645 | 0.550 | 0.231 |
+| rank | zscore | ssgsea | mlp | 0.634 | 0.542 | 0.358 |
 | rank | zscore | ssgsea | random_forest | 0.631 | 0.542 | 0.260 |
 | quantile | zscore | ssgsea | random_forest | 0.623 | 0.519 | 0.261 |
 | quantile | zscore | ssgsea | elasticnet | 0.622 | 0.484 | 0.259 |
 | log2 | zscore | ssgsea | elasticnet | 0.615 | 0.503 | 0.247 |
 
-Median LOCO AUROC across the ablation grid: 0.444. Median naive-minus-LOCO AUROC gap: 0.170.
+Median LOCO AUROC across the ablation grid: 0.441. Median naive-minus-LOCO AUROC gap: 0.173.
 
 ## Held-out cohort performance
 

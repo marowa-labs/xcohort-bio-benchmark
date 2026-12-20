@@ -56,3 +56,5 @@ snakemake -j 1
 docker build -t xcohort .
 docker run --rm xcohort
 ```
+
+The container installs the package from `pyproject.toml` and runs `xcohort demo` by default. Use `docker run --rm xcohort pytest -q` to run the test suite inside the image.

@@ -48,7 +48,7 @@ A runtime audit mutates held-out expression and checks the fitted state. On the 
 - Normalisation: log2(x+1), within-sample rank percentile, quantile mapping to a training reference.
 - Batch handling: none; gene-wise z-scoring fit on training samples; a ComBat-style location-and-scale adjustment fit on training cohorts only.
 - Features: highly variable genes selected on the training fold; a fixed immune signature; rank-based single-sample pathway scores for interferon response, cytolytic activity, antigen presentation, checkpoint genes, and a T-cell-inflamed set.
-- Models: elastic-net logistic regression, random forest, histogram gradient boosting, and a one-hidden-layer multilayer perceptron.
+- Models: elastic-net logistic regression, random forest, histogram gradient boosting, and a one-hidden-layer multilayer perceptron. The MLP inputs are standardised on the training fold, and the network is fit with L-BFGS until the optimiser converges.
 
 The pathway score is a within-sample rank enrichment score. It is not a full running-sum ssGSEA implementation. The batch adjustment is a transparent location-and-scale correction, not empirical-Bayes ComBat.
 
@@ -92,9 +92,9 @@ The calibration curve for the primary LOCO scores does not follow the diagonal. 
 
 ### 4.2 What the pooled gap does and does not show
 
-Across the 108-setting ablation grid, median pooled AUROC was 0.640 under naive CV and 0.444 under LOCO. The median pooled gap was 0.170, and 94% of settings had a positive pooled gap.
+Across the 108-setting ablation grid, median pooled AUROC was 0.630 under naive CV and 0.441 under LOCO. The median pooled gap was 0.173, and 91% of settings had a positive pooled gap.
 
-The within-cohort comparison is different. Median mean-within-cohort AUROC was 0.559 under naive CV and 0.576 under LOCO. The median within-cohort gap was −0.003. On these cohorts, global preprocessing inflates the pooled random-split AUROC much more than it inflates ranking inside a cohort.
+The within-cohort comparison is different. Median mean-within-cohort AUROC was 0.555 under naive CV and 0.574 under LOCO. The median within-cohort gap was −0.002. On these cohorts, global preprocessing inflates the pooled random-split AUROC much more than it inflates ranking inside a cohort.
 
 That distinction matters for interpretation. A large pooled gap is evidence that scores from different cohorts are not on a common scale, and that naive cross-validation hides the problem by mixing cohorts inside every fold. It is not, by itself, proof that every within-cohort ranking was created by leakage. Both numbers are required.
 
@@ -106,23 +106,23 @@ Median mean-within-cohort LOCO AUROC by factor:
 
 | Factor | Level | Median within-cohort LOCO AUROC |
 | --- | --- | ---: |
-| Feature set | Pathway scores | 0.604 |
-| Feature set | Highly variable genes | 0.571 |
-| Feature set | Curated immune genes | 0.494 |
-| Batch handling | Inductive location-scale | 0.587 |
-| Batch handling | None | 0.581 |
-| Batch handling | Training z-score | 0.544 |
-| Normalisation | log2 | 0.587 |
+| Feature set | Pathway scores | 0.590 |
+| Feature set | Highly variable genes | 0.578 |
+| Feature set | Curated immune genes | 0.493 |
+| Batch handling | Inductive location-scale | 0.582 |
+| Batch handling | None | 0.579 |
+| Batch handling | Training z-score | 0.541 |
+| Normalisation | log2 | 0.578 |
+| Normalisation | Rank | 0.571 |
 | Normalisation | Quantile | 0.558 |
-| Normalisation | Rank | 0.556 |
 | Model | Elastic net | 0.583 |
 | Model | Histogram gradient boosting | 0.574 |
 | Model | Random forest | 0.555 |
-| Model | MLP | 0.547 |
+| Model | MLP | 0.543 |
 
 The curated immune signature, which was the primary feature set, had the weakest median transfer. Pathway scores were the most stable feature representation on the within-cohort metric. Several log2 immune-gene tree models had pooled LOCO AUROC near 0.31–0.34, worse than chance ranking of the pooled scores.
 
-The highest pooled LOCO AUROC was 0.709 for quantile normalisation, no batch adjustment, highly variable genes, and histogram gradient boosting. Its mean within-cohort AUROC was 0.685, and its Brier score was 0.228. The highest mean within-cohort LOCO AUROC was 0.742 for rank normalisation, training z-scoring, pathway scores, and an MLP. That setting's pooled AUROC was only 0.581. Its held-out AUROCs were Gide 0.792, Riaz 0.654, Hugo 0.524, and Auslander 1.000. The Auslander value is not interpretable at n = 6, and Hugo remains near chance.
+The highest pooled LOCO AUROC was 0.709 for quantile normalisation, no batch adjustment, highly variable genes, and histogram gradient boosting. Its mean within-cohort AUROC was 0.685, and its Brier score was 0.228. The highest mean within-cohort LOCO AUROC was 0.739 for log2 normalisation, inductive location-scale adjustment, highly variable genes, and histogram gradient boosting. That setting's pooled AUROC was only 0.416, and its Brier score was 0.402. Its held-out AUROCs were Auslander 1.000, Riaz 0.697, Hugo 0.631, and Gide 0.629. The Auslander value is not interpretable at n = 6, and it raises the mean within-cohort score. The strongest converged MLP setting was rank normalisation, training z-scoring, pathway scores, and an MLP, with mean within-cohort AUROC 0.737 and pooled AUROC 0.634. Its held-out AUROCs were Riaz 0.821, Gide 0.715, Auslander 0.875, and Hugo 0.539.
 
 These top settings were identified after the ablation was run. They are descriptive. They are not a new pre-registered primary result, and the grid is large relative to 122 patients.
 
@@ -144,11 +144,10 @@ On that simulated matrix, the same primary model again failed to transfer: naive
 
 1. **Pooled optimism.** Naive CV AUROC of 0.717 for the primary model did not survive pooled LOCO evaluation.
 2. **Score shift across cohorts.** Mean within-cohort LOCO AUROC was 0.577 while pooled LOCO AUROC was 0.440. Transporting a probability cutoff is a harder problem than ranking patients inside one cohort.
-3. **Cohort-specific failure.** Hugo 2016 was poorly ranked by the primary model (AUROC 0.411) and remained near chance under the best within-cohort ablation setting (AUROC 0.524).
-4. **Signature transfer failure.** The curated immune gene set had median within-cohort LOCO AUROC 0.494 across the grid.
+3. **Cohort-specific failure.** Hugo 2016 was poorly ranked by the primary model (AUROC 0.411). The highest within-cohort ablation ranked Hugo at 0.631, but that setting's pooled LOCO AUROC was 0.416.
+4. **Signature transfer failure.** The curated immune gene set had median within-cohort LOCO AUROC 0.493 across the grid.
 5. **Small external cohort.** Auslander contributes six pre-treatment anti-PD-1 patients after replicate collapse. Any AUROC on that fold is descriptive only.
 6. **Label heterogeneity.** Stable disease is absent from Hugo, treated as non-response in Riaz, and split by progression-free survival in Gide. Harmonisation cannot remove that clinical difference.
-7. **Optimiser warnings.** Several MLP fits reached the iteration limit without convergence. MLP rankings should be read with that limitation.
 
 ## 7. Limitations
 
@@ -175,4 +174,4 @@ Real-cohort tables and figures are in `results/real/`. Synthetic tables and figu
 
 ## 9. Conclusion
 
-On these public melanoma cohorts, the pre-specified immune elastic-net model achieved naive cross-validation AUROC 0.717 and LOCO pooled AUROC 0.440. The pooled drop is large. Part of that drop is loss of a common score scale across cohorts: mean within-cohort LOCO AUROC was 0.577, and Hugo remained poorly ranked. Pathway scores transferred better than the curated immune gene list, but no setting removed the Hugo failure or the calibration problem. The practical conclusion is methodological. Random cross-validation after global preprocessing is not evidence that a transcriptomic response model will rank or calibrate patients in an unseen cohort.
+On these public melanoma cohorts, the pre-specified immune elastic-net model achieved naive cross-validation AUROC 0.717 and LOCO pooled AUROC 0.440. The pooled drop is large. Part of that drop is loss of a common score scale across cohorts: mean within-cohort LOCO AUROC was 0.577, and Hugo remained poorly ranked by the primary model. Pathway scores transferred better than the curated immune gene list. The highest within-cohort ablation still had pooled LOCO AUROC 0.416, so within-cohort ranking did not produce a transported score. The practical conclusion is methodological. Random cross-validation after global preprocessing is not evidence that a transcriptomic response model will rank or calibrate patients in an unseen cohort.

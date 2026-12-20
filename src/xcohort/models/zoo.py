@@ -53,6 +53,8 @@ def make_model(name: str, seed: int):
             random_state=seed,
         )
     if name == "mlp":
+        # Small tabular folds converge with L-BFGS after training-fold scaling.
+        # Adam with a few hundred epochs left ConvergenceWarning on these cohorts.
         return Pipeline(
             [
                 ("scale", StandardScaler()),
@@ -61,8 +63,10 @@ def make_model(name: str, seed: int):
                     MLPClassifier(
                         hidden_layer_sizes=(32,),
                         activation="relu",
+                        solver="lbfgs",
                         alpha=1e-3,
-                        max_iter=400,
+                        max_iter=5000,
+                        max_fun=100000,
                         random_state=seed,
                     ),
                 ),
